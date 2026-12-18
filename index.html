@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-i0s8RRwIyBC8U6/oI0bdTsULGDuShnFheidXf5QdNcY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2EA7pG5nPljtbZHUZD5XF+VtXanCr5E9MdoD4Hjkfcc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>압력과 부피 탐구실</title>
@@ -308,6 +308,13 @@ footer.copy{text-align:center;color:#9a8566;font-size:13px;padding:14px 16px 18p
 .obs .seg button{flex:1;padding:8px 6px}
 .ttable .ob{font-size:16px;line-height:1.5;max-width:330px}
 .ttable .ob .odd{color:var(--bad)}
+.obsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0 14px}
+.obc{background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:10px 14px}.obc b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:20px;color:var(--woodD)}
+.obc span{display:inline-block;margin:4px 10px 0 0;font-size:18px}.obc span.exp{font-weight:800;color:var(--ok)}
+.obt td.ov{text-align:center;font-size:19px;white-space:nowrap}.obt td.odd{color:var(--bad);font-weight:800}.obt tr.none td{color:var(--muted)}
+.obt td.note{min-width:260px;font-size:17px;overflow-wrap:anywhere}.obt th{text-align:center}
+.t-nav button,.t-head .brand,.obt th{white-space:nowrap}.obt td:nth-child(2),.ttable td b{white-space:nowrap}.obt{min-width:760px}
+@media (max-width:760px){.t-head .topbar-in{flex-wrap:wrap}.t-head .me{order:2;flex:1 1 100%;display:flex;gap:8px;flex-wrap:wrap}.t-nav{order:3;flex:1 1 100%;justify-content:flex-start}.t-nav button{font-size:17px;padding:5px 12px;min-height:44px}}
 @media (max-width:700px){.obs{grid-template-columns:1fr}}
 .vq{margin:0 0 12px;font-size:21px}
 .vars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
@@ -359,6 +366,16 @@ details.guide[open] summary::after{content:"접기"}
 .found{display:inline-flex;flex-wrap:wrap;gap:8px}
 #lifeStage{scroll-margin-top:130px}
 @media (min-width:1051px){.lab-grid.park{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-grid.park .side{grid-column:1/-1}.lab-grid.park .side #lzInfo .gauges{grid-template-columns:1fr 1fr}}
+
+.vgwrap canvas{width:100%;height:auto;display:block;border-radius:16px;border:3px solid var(--line);background:#fbf6e6;touch-action:pan-y}
+.vgstep.on{background:#ffe9a8}
+.vgbox{display:flex;gap:16px;align-items:stretch}.vgbox .vgwrap{flex:0 0 58%}
+.vgcap{flex:1;background:#fffaf0;border:3px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.vgt{font-family:Jua,sans-serif;font-size:32px;color:var(--woodD)}.vgs{font-size:22px;line-height:1.55;flex:1}
+.vgair b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:21px;color:#3f7f2b}.vgair span{font-size:19px}
+.vgbar{height:26px;border:3px solid var(--lineD);border-radius:14px;background:#eee3cc;overflow:hidden;margin:4px 0}.vgbar i{display:block;height:100%;background:#5c9bd1;border-radius:10px}
+@media (max-width:760px){.vgbox{flex-direction:column}.vgt{font-size:28px}.vgs{font-size:21px}}
+@media (max-width:760px){.vgs{min-height:100px}}
 </style>
 </head>
 <body>
@@ -512,8 +529,20 @@ details.guide[open] summary::after{content:"접기"}
       </div>
       <div class="card guide">
         <h3>실험 준비</h3>
-        <div class="prep"><img id="jarPic" alt="뚜껑에 펌프와 밸브가 달린 감압 용기"><div><b>준비물</b><span>감압 용기, 풍선, 초코파이</span><b>실험 순서</b><span>풍선과 초코파이를 한꺼번에 넣지 않고 <u>따로따로</u> 실험해요. 실험 1이 끝나면 풍선을 꺼내고 실험 2를 해요.</span><b>주의할 점</b><span>금이 가거나 깨진 용기는 쓰지 않고 선생님께 말씀드려요.</span></div></div>
+        <div class="prep"><img id="jarPic" alt="뚜껑에 펌프와 밸브가 달린 감압 용기"><div><b>준비물</b><span>감압 용기, 풍선, 초코파이</span><b>실험 순서</b><span>풍선과 초코파이를 한꺼번에 넣지 않고 <u>따로따로</u> 실험해요. 실험 1이 끝나면 풍선을 꺼내고 실험 2를 해요.</span><b>주의할 점</b><span>금이 가거나 깨진 용기는 쓰지 않고 선생님께 말씀드려요.</span><span>펌프질이 잘 안 되는데 억지로 계속하면 <u>손을 다칠 수 있고</u>, 용기나 펌프가 망가질 수 있어요. 손잡이가 뻑뻑하면 멈추고 선생님께 말씀드려요.</span></div></div>
         <div class="nopie"><b>실험 중에 초코파이를 먹으면 안 돼요!</b><span>먹으면 벌점을 받고, 실험이 끝난 뒤 새 초코파이도 받지 못해요.</span></div>
+      </div>
+      <div class="card guide">
+        <h3>감압 용기 사용 방법</h3>
+        <div class="vgbox"><div class="vgwrap"><canvas id="vgCanvas" width="640" height="600" aria-label="감압 용기 사용 방법 움직이는 그림: 뚜껑 닫기, 펌프질로 공기 빼기, 가운데 펌프 막대를 떼고 밸브를 열어 공기 넣기"></canvas></div><div class="vgcap"><div class="vgt" id="vgT"></div><div class="vgs" id="vgS"></div></div></div>
+        <div class="ctrlrow">
+          <button class="btn small vgstep" type="button" data-p="0">① 뚜껑 닫기</button>
+          <button class="btn small vgstep" type="button" data-p="1">② 펌프질하기</button>
+          <button class="btn small vgstep" type="button" data-p="2">③ 펌프 막대 떼기</button>
+          <button class="btn small vgstep" type="button" data-p="3">④ 밸브 열기</button>
+          <button class="btn small" type="button" id="vgPlay">멈춤</button>
+        </div>
+        <div class="help" style="margin-top:8px">실험 결과는 그림에 나오지 않아요. 직접 실험하며 관찰해요.</div>
       </div>
       <div class="card guide">
         <h3><span class="expno">실험 1</span>풍선</h3>
@@ -528,7 +557,7 @@ details.guide[open] summary::after{content:"접기"}
       <div class="card guide">
         <h3><span class="expno">실험 2</span>초코파이</h3>
         <ol class="steps four">
-          <li><b>초코파이 넣기</b><span>풍선을 꺼낸 다음, 봉지를 벗긴 초코파이를 넣고 뚜껑을 꼭 닫아요.</span></li>
+          <li><b>초코파이 넣기</b><span>풍선을 꺼낸 다음, 감압 용기 바닥에 <u>휴지 1장</u>을 깔고 봉지를 벗긴 초코파이를 올려요. 뚜껑을 꼭 닫아요.</span></li>
           <li><b>처음 모습 보기</b><span>공기를 빼기 전 초코파이의 크기를 잘 봐 두어요.</span></li>
           <li><b>공기 빼기</b><span>뚜껑의 펌프를 여러 번 눌러 공기를 빼면서 크기 변화를 관찰해요.</span></li>
           <li><b>공기 넣기</b><span>밸브를 열어 공기를 다시 넣으면서 크기 변화를 관찰해요.</span></li>
@@ -602,6 +631,7 @@ details.guide[open] summary::after{content:"접기"}
     <nav class="t-nav" id="tNav">
       <button data-t="tabs" class="on" type="button">활동 열기·닫기</button>
       <button data-t="students" type="button">학생 현황</button>
+      <button data-t="obs" type="button">실험 결과</button>
       <button data-t="nicks" type="button">닉네임 요청<span class="badge hidden" id="nickBadge">0</span></button>
     </nav>
     <div class="me">
@@ -617,7 +647,13 @@ details.guide[open] summary::after{content:"접기"}
     <div id="t-students" class="hidden">
       <div class="wall-top"><div class="chips" id="tStuChips"></div><span id="tStuSum" style="font-weight:800;color:var(--ink2)"></span></div>
       <div style="overflow:auto"><table class="ttable" id="tStuTable"></table></div>
-      <p style="color:var(--muted);font-size:16px">마친 칸이 초록색으로 표시돼요. 주사기 실험 ①장치 준비 ②압력 재기 ③정리, 입자 모형 ①눌러 보기 ②비교표 ③설명, 감압 용기 ①결과 기록 ②까닭 찾기 ③설명, 생활 속 예시 ①바퀴 ②범퍼카 ③공기 방울 ④해 보기. 실험 결과 칸에서 빨간 글씨는 보통의 결과와 다르게 기록한 것이에요. '기록 삭제'를 누르면 그 학생이 다시 입장할 수 있어요.</p>
+      <p style="color:var(--muted);font-size:16px">마친 칸이 초록색으로 표시돼요. 주사기 실험 ①장치 준비 ②압력 재기 ③정리, 입자 모형 ①눌러 보기 ②비교표 ③설명, 감압 용기 ①결과 기록 ②까닭 찾기 ③설명, 생활 속 예시 ①바퀴 ②범퍼카 ③공기 방울 ④해 보기. '기록 삭제'를 누르면 그 학생이 다시 입장할 수 있어요.</p>
+    </div>
+    <div id="t-obs" class="hidden">
+      <div class="wall-top"><div class="chips" id="tObsChips"></div><span id="tObsSum" style="font-weight:800;color:var(--ink2)"></span></div>
+      <div class="obsum" id="tObsCount"></div>
+      <div style="overflow:auto"><table class="ttable obt" id="tObsTable"></table></div>
+      <p style="color:var(--muted);font-size:16px">③ 감압 용기 실험에서 학생이 저장한 관찰 결과예요. 빨간 글씨는 보통의 결과와 다르게 기록한 것이라, 실험을 다시 확인해 보면 좋아요.</p>
     </div>
     <div id="t-nicks" class="hidden"><div id="nickList"></div></div>
   </div>
@@ -1561,6 +1597,100 @@ const VAC_MB = MissionBox({ box:'vacMissions', title:'문제 풀기', missions:[
   doneEl:() => el('div', { class:'textbook', text:'모든 활동 완료! 놀이공원에서 놓친 풍선이 하늘 높이 올라가면 어떻게 될까요? 하늘 높이 올라갈수록 주변 공기의 압력은 작아져요. 친구와 이야기해 보세요.' }) });
 labRender(); PART_MB.render(); VAC_MB.render(); obsRender();
 
+/* ---------- 감압 용기 사용 방법 (움직이는 그림, 실험 결과는 보여 주지 않음) ---------- */
+const vgCv = $('vgCanvas'), vctx = vgCv.getContext('2d');
+const VG_PH = [
+  { k:'close', d:2.4, b:0, t:'① 뚜껑 닫기', s:'실험할 물체를 넣고 뚜껑을 꾹 눌러 꼭 닫아요.' },
+  { k:'pump',  d:7.6, b:1, t:'② 펌프질하기', s:'가운데 손잡이를 위로 당겼다가 아래로 눌러요. 여러 번 반복하면 용기 속 공기가 빠져나가요. 뻑뻑해지면 억지로 하지 말고 멈춰요.' },
+  { k:'off',   d:2.6, b:2, t:'③ 펌프 막대 떼기', s:'공기를 다시 넣을 때는 가운데에 꽂힌 펌프 막대를 위로 빼서 떼어 내요.' },
+  { k:'valve', d:3.4, b:3, t:'④ 밸브 열기', s:'막대를 뗀 자리에 있는 밸브를 열면 "쉬익" 하고 공기가 들어가요.' },
+  { k:'end',   d:1.6, b:3, t:'④ 밸브 열기', s:'공기가 다 들어가면 뚜껑을 열 수 있어요.' } ];
+const VG = { t:0, play:true, puffs:[], lastI:-1 };
+const VG_X = 320, VG_TOP = 250, VG_BOT = 570, VG_W = 340, LID_Y = 205;
+const vgTotal = VG_PH.reduce((a, p) => a + p.d, 0);
+function vgPhase(){ let t = VG.t; for (let i = 0; i < VG_PH.length; i++){ if (t < VG_PH[i].d) return [i, t]; t -= VG_PH[i].d; } return [0, 0]; }
+function vgStart(b){ let t = 0; for (const p of VG_PH){ if (p.b === b) return t; t += p.d; } return 0; }
+document.querySelectorAll('.vgstep').forEach(b => b.addEventListener('click', () => { VG.t = vgStart(+b.dataset.p); VG.puffs = []; if (!VG.play) vgToggle(); }));
+function vgToggle(){ VG.play = !VG.play; $('vgPlay').textContent = VG.play ? '멈춤' : '다시 움직이기'; }
+$('vgPlay').addEventListener('click', vgToggle);
+const vgE = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+function vgState(){
+  const [i, t] = vgPhase(), k = VG_PH[i].k, st = { i, k, lid:0, hy:0, off:0, open:0, hand:null };
+  if (k === 'close'){ st.lid = -110 * (1 - vgE(clamp(t / 1.6, 0, 1))); st.hand = t > 1.5 ? 'lid' : null; }
+  if (k === 'pump'){
+    const sk = 1.2, n = Math.floor((t - 0.4) / sk), f = ((t - 0.4) % sk) / sk;
+    if (t >= 0.4 && n < 6){ st.hy = f < 0.5 ? vgE(f * 2) : 1 - vgE((f - 0.5) * 2); st.push = f >= 0.5; st.up = f < 0.5; }
+    st.hand = 'pump';
+  }
+  if (k === 'off'){ st.off = vgE(clamp((t - 0.4) / 1.8, 0, 1)); st.hand = st.off < 1 ? 'pump' : null; }
+  if (k === 'valve'){ st.off = 1; st.open = vgE(clamp((t - 0.3) / 0.9, 0, 1)); st.hand = 'valve'; st.rush = t > 1.2 && t < 3.2; }
+  if (k === 'end'){ st.off = 1; st.open = 1; }
+  return st;
+}
+function rr(c, x, y, w, h, r){ c.beginPath(); c.roundRect(x, y, w, h, r); }
+function vgHand(c, x, y){
+  c.save(); c.translate(x, y); c.fillStyle = '#f7d3b2'; c.strokeStyle = INK; c.lineWidth = 4;
+  rr(c, -46, -30, 92, 60, 26); c.fill(); c.stroke();
+  [-24, -2, 20].forEach(fx => { c.beginPath(); c.moveTo(fx + 8, 30); c.lineTo(fx + 8, 14); c.stroke(); });
+  c.beginPath(); c.ellipse(-50, 4, 14, 22, -0.4, 0, 6.283); c.fill(); c.stroke();
+  c.fillStyle = '#b8d9e8'; c.fillRect(-48, -62, 96, 34); c.strokeRect(-48, -62, 96, 34);
+  c.restore();
+}
+function vgArrow(c, x, y1, y2){
+  c.strokeStyle = '#d0613c'; c.fillStyle = '#d0613c'; c.lineWidth = 6; c.beginPath(); c.moveTo(x, y1); c.lineTo(x, y2 - Math.sign(y2 - y1) * 14); c.stroke();
+  const s = Math.sign(y2 - y1); c.beginPath(); c.moveTo(x - 14, y2 - s * 18); c.lineTo(x + 14, y2 - s * 18); c.lineTo(x, y2 + s * 4); c.fill();
+}
+function vgDraw(dt){
+  if (VG.play) VG.t = (VG.t + dt) % vgTotal;
+  const st = vgState(), c = vctx, ph = VG_PH[st.i];
+  c.clearRect(0, 0, 640, 600); c.fillStyle = '#fbf6e6'; c.fillRect(0, 0, 640, 600);
+  c.fillStyle = '#e6d3ae'; c.fillRect(0, 576, 640, 24);
+  // 용기 몸통 (속은 비워 둠: 실험 결과는 직접 관찰)
+  c.fillStyle = 'rgba(190,225,240,.45)'; c.strokeStyle = INK; c.lineWidth = 5;
+  rr(c, VG_X - VG_W / 2, VG_TOP, VG_W, VG_BOT - VG_TOP, 30); c.fill(); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.4)'; rr(c, VG_X - VG_W / 2 + 18, VG_TOP + 20, 22, VG_BOT - VG_TOP - 60, 11); c.fill();
+  c.font = '30px Jua, sans-serif'; c.textAlign = 'center'; c.fillStyle = 'rgba(74,58,42,.35)'; c.fillText('?', VG_X, VG_BOT - 120);
+  // 뚜껑
+  c.save(); c.translate(0, st.lid);
+  c.fillStyle = '#f4f2ec'; c.strokeStyle = INK; c.lineWidth = 5; rr(c, VG_X - 190, LID_Y, 380, 52, 16); c.fill(); c.stroke();
+  c.lineWidth = 3; for (let x = VG_X - 160; x <= VG_X + 160; x += 32){ if (Math.abs(x - VG_X) < 40) continue; c.beginPath(); c.moveTo(x, LID_Y + 14); c.lineTo(x, LID_Y + 40); c.stroke(); }
+  // 가운데 밸브 (펌프 막대를 떼면 보임)
+  const vy = LID_Y - 4 - 10 * st.open;
+  c.lineWidth = 4; c.fillStyle = '#d9d4c8'; rr(c, VG_X - 26, LID_Y - 8, 52, 16, 6); c.fill(); c.stroke();
+  c.fillStyle = st.open > 0.9 ? '#ffe08a' : '#8fb3c0'; rr(c, VG_X - 18, vy - 12, 36, 18, 7); c.fill(); c.stroke();
+  // 펌프 막대 (손잡이 + 막대 + 몸통)
+  {
+    const o = st.off, a = clamp(o / 0.35, 0, 1), b = clamp((o - 0.35) / 0.35, 0, 1), d = clamp((o - 0.7) / 0.3, 0, 1);
+    const lift = -70 * a + (70 + 365) * d, sx = 235 * b;
+    c.save(); c.translate(sx, lift);
+    const hy = LID_Y - 40 - 70 * st.hy;
+    c.lineWidth = 5; c.strokeStyle = INK; c.fillStyle = '#9fb7bf'; c.fillRect(VG_X - 9, hy + 18, 18, LID_Y - 52 - hy); c.strokeRect(VG_X - 9, hy + 18, 18, LID_Y - 52 - hy);
+    c.fillStyle = '#eef3f4'; rr(c, VG_X - 36, LID_Y - 50, 72, 56, 12); c.fill(); c.stroke();
+    c.fillStyle = '#bfe0ea'; rr(c, VG_X - 62, hy, 124, 26, 13); c.fill(); c.stroke();
+    if (st.hand === 'pump') vgHand(c, VG_X, hy - 6);
+    c.restore();
+    if (st.k === 'off' && st.off < 0.3) vgArrow(c, VG_X + 110, LID_Y - 30, LID_Y - 130);
+  }
+  c.restore();
+  // 공기가 나가고 들어오는 모습
+  if (VG.play && st.push && rand() < 0.5) VG.puffs.push({ x:VG_X + (rand() < 0.5 ? -44 : 44), y:LID_Y - 30, vx:rnd(40, 110) * (rand() < 0.5 ? -1 : 1), vy:rnd(-120, -60), life:0.9, out:true });
+  if (VG.play && st.rush && rand() < 0.7) VG.puffs.push({ x:VG_X + rnd(-70, 70), y:LID_Y - 100, tx:VG_X, ty:LID_Y + 70, life:0.6, out:false });
+  VG.puffs = VG.puffs.filter(p => (p.life -= VG.play ? dt : 0) > 0);
+  VG.puffs.forEach(p => {
+    if (VG.play){ if (p.out){ p.x += p.vx * dt; p.y += p.vy * dt; } else { p.x += (p.tx - p.x) * dt * 5; p.y += (p.ty - p.y) * dt * 5; } }
+    c.globalAlpha = clamp(p.life * 1.6, 0, 1); c.fillStyle = '#5c9bd1'; c.beginPath(); c.arc(p.x, p.y, 6, 0, 6.283); c.fill(); c.globalAlpha = 1;
+  });
+  c.font = '32px Jua, sans-serif'; c.fillStyle = '#3f7f2b'; c.textAlign = 'center';
+  if (st.push) c.fillText('슉!', VG_X - 120, LID_Y - 90);
+  if (st.rush) c.fillText('쉬익~', VG_X + 120, LID_Y - 90);
+  if (st.k === 'pump' && st.hy > 0.05) st.up ? vgArrow(c, VG_X + 100, LID_Y - 40, LID_Y - 120) : vgArrow(c, VG_X + 100, LID_Y - 120, LID_Y - 40);
+  if (st.k === 'close' && st.lid < -5) vgArrow(c, VG_X + 230, LID_Y - 60, LID_Y + 20);
+  if (st.hand === 'lid') vgHand(c, VG_X - 110, LID_Y - 22);
+  if (st.k === 'valve' && st.open < 1){ vgHand(c, VG_X + 4, vy - 40); vgArrow(c, VG_X + 90, LID_Y - 20, LID_Y - 80); }
+  if (VG.lastI !== st.i){ VG.lastI = st.i; $('vgT').textContent = ph.t; $('vgS').textContent = ph.s; }
+  document.querySelectorAll('.vgstep').forEach(b => b.classList.toggle('on', +b.dataset.p === ph.b));
+}
+
 /* =====================================================================
    탭 4: 생활 속 예시 (교과서 202~203쪽)
    ===================================================================== */
@@ -1938,7 +2068,7 @@ document.querySelectorAll('#tNav button').forEach(b => b.addEventListener('click
 function tShow(v){
   T.view = v;
   document.querySelectorAll('#tNav button').forEach(b => b.classList.toggle('on', b.dataset.t === v));
-  ['tabs', 'students', 'nicks'].forEach(x => $('t-' + x).classList.toggle('hidden', x !== v));
+  ['tabs', 'students', 'obs', 'nicks'].forEach(x => $('t-' + x).classList.toggle('hidden', x !== v));
   renderTeacher();
 }
 async function loadOverview(){
@@ -1981,23 +2111,40 @@ function renderTeacher(){
     el('span', { style:'margin-left:auto;display:flex;gap:8px' },
       el('button', { class:'btn small teal', type:'button', onclick:() => tNick(s.sid, 'approve') }, '승인'),
       el('button', { class:'btn small danger', type:'button', onclick:() => tNick(s.sid, 'reject') }, '거절')))));
+  renderObs(d);
   chipsInit('tStuChips', () => S.tStuCls, v => { S.tStuCls = v; renderTeacher(); });
   const list = d.students.filter(s => !S.tStuCls || s.cls === S.tStuCls);
   const allDone = s => { const pg = new Set(s.progress || []); return MARKS.every(([k, n]) => Array.from({ length:n }, (_, i) => k + (i + 1)).every(x => pg.has(x))); };
   $('tStuSum').textContent = '입장한 학생 ' + list.length + '명 · 모든 활동 완료 ' + list.filter(allDone).length + '명';
   const tb = $('tStuTable'); tb.textContent = '';
-  tb.append(el('tr', {}, ['학번', '닉네임', '주사기 실험', '입자 모형', '감압 용기', '생활 속 예시', '시간, 오답', '실험 결과', ''].map(h => el('th', { text:h }))));
+  tb.append(el('tr', {}, ['학번', '닉네임', '주사기 실험', '입자 모형', '감압 용기', '생활 속 예시', '시간, 오답', ''].map(h => el('th', { text:h }))));
   list.forEach(s => {
     const pg = new Set(s.progress || []);
     const cells = MARKS.map(([k, n]) => el('td', { class:'marks' }, Array.from({ length:n }, (_, i) => el('span', { class: pg.has(k + (i + 1)) ? 'y' : '', text:'①②③④⑤'[i] }))));
     tb.append(el('tr', {}, el('td', { text:s.sid }),
       el('td', {}, el('b', { text:s.nick }), s.pending_nick ? el('span', { style:'color:var(--brandInk);font-size:14px', text:' (요청: ' + s.pending_nick + ')' }) : null),
-      cells, el('td', { style:'white-space:nowrap;font-size:17px', text:(s.mins == null ? '-' : '약 ' + s.mins + '분') + ', ' + (s.wrong || 0) + '번' }), el('td', { class:'ob' }, s.obs ? [el('div', {}, OBS_Q.map(([k], i) => el('span', { class: s.obs[k] === OBS_EXP[k] ? '' : 'odd', text:['뺄 때 풍선 ', ', 파이 ', ' / 넣을 때 풍선 ', ', 파이 '][i] + OBS_SHORT[s.obs[k]] }))), el('div', { style:'color:var(--ink2);overflow-wrap:anywhere', text:s.obs.note })] : '-'),
+      cells, el('td', { style:'white-space:nowrap;font-size:17px', text:(s.mins == null ? '-' : '약 ' + s.mins + '분') + ', ' + (s.wrong || 0) + '번' }),
       el('td', { style:'white-space:nowrap' },
         el('button', { class:'btn small', type:'button', onclick:() => openTNick(s, false) }, '닉네임 바꾸기'), ' ',
         el('button', { class:'btn small dice', type:'button', title:'랜덤 닉네임 고르기', onclick:() => openTNick(s, true) }, '랜덤'), ' ',
         el('button', { class:'btn small danger', type:'button', onclick:() => tDelStudent(s) }, '기록 삭제'))));
   });
+  if (!list.length) tb.append(el('tr', {}, el('td', { colspan:'8', class:'empty', text:'아직 입장한 학생이 없어요.' })));
+}
+function renderObs(d){
+  chipsInit('tObsChips', () => S.tObsCls || 0, v => { S.tObsCls = v; renderTeacher(); });
+  const list = d.students.filter(s => !S.tObsCls || s.cls === S.tObsCls), done = list.filter(s => s.obs);
+  $('tObsSum').textContent = '결과 저장 ' + done.length + '명 / 입장 ' + list.length + '명';
+  const COLS = [['bo', '공기를 뺄 때', '풍선'], ['po', '공기를 뺄 때', '초코파이'], ['bi', '공기를 넣을 때', '풍선'], ['pi', '공기를 넣을 때', '초코파이']];
+  const cnt = $('tObsCount'); cnt.textContent = '';
+  COLS.forEach(([k, a, b]) => cnt.append(el('div', { class:'obc' }, el('b', { text:a + ' ' + b }),
+    el('div', {}, Object.keys(OBS_SHORT).map(v => el('span', { class: v === OBS_EXP[k] ? 'exp' : '', text:OBS_SHORT[v] + ' ' + done.filter(s => s.obs[k] === v).length + '명' }))))));
+  const tb = $('tObsTable'); tb.textContent = '';
+  tb.append(el('tr', {}, el('th', { rowspan:'2', text:'학번' }), el('th', { rowspan:'2', text:'닉네임' }), el('th', { colspan:'2', text:'공기를 뺄 때' }), el('th', { colspan:'2', text:'공기를 넣을 때' }), el('th', { rowspan:'2', text:'관찰한 모습' })));
+  tb.append(el('tr', {}, ['풍선', '초코파이', '풍선', '초코파이'].map(h => el('th', { text:h }))));
+  list.forEach(s => tb.append(el('tr', { class: s.obs ? '' : 'none' }, el('td', { text:s.sid }), el('td', {}, el('b', { text:s.nick })),
+    s.obs ? COLS.map(([k]) => el('td', { class:'ov' + (s.obs[k] === OBS_EXP[k] ? '' : ' odd'), text:OBS_SHORT[s.obs[k]] || '-' })) : el('td', { colspan:'4', class:'ov', text:'아직 저장하지 않았어요' }),
+    el('td', { class:'note', text: s.obs ? s.obs.note : '' }))));
   if (!list.length) tb.append(el('tr', {}, el('td', { colspan:'7', class:'empty', text:'아직 입장한 학생이 없어요.' })));
 }
 async function setTab(k, open){
@@ -2063,7 +2210,7 @@ function loop(t){
     if (S.active === 'lab' && tabOpen('lab')){ for (let i = 0; i < 3; i++) labStep(dt / 3); labDraw(); labUI(); LAB_MB.poll(); }
     else if (S.active === 'part' && tabOpen('part')){ for (let i = 0; i < 3; i++) partStep(dt / 3); partDraw(); partUI(); PART_MB.poll(); }
     else if (S.active === 'vac' && tabOpen('vac')){
-      VAC_MB.poll();
+      vgDraw(dt); VAC_MB.poll();
     } else if (S.active === 'life' && tabOpen('life')){ for (let i = 0; i < 3; i++) lifeStep(dt / 3); lifeUI(); LIFE_MB.poll();
     }
   }
